@@ -1,0 +1,66 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="drawingSystem.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30"
+            Spacing="15">
+            <Label Text="System Losowania"
+                   FontSize="25"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"/>
+            <HorizontalStackLayout
+                Spacing="10">
+            <Entry
+                x:Name="ClassEntry"
+                Placeholder="Klasa (np. 1A)"
+                WidthRequest="200"
+                TextChanged="OnClassSymbolTextChanged"/>
+            <Button
+                Text="Wczytaj"
+                Clicked="onLoadClicked"/>
+            </HorizontalStackLayout>
+            <BoxView HeightRequest="1" 
+                     Color="Gray"/>
+
+            <HorizontalStackLayout Spacing="10">
+                <Entry x:Name="StudentEntry"
+                   Placeholder="Imię i nazwisko ucznia"
+                   WidthRequest="200"/>
+                <Button Text="Dodaj"
+                    Clicked="onAddClicked"/>
+            </HorizontalStackLayout>
+
+            <ListView x:Name="StudentListView"
+          HeightRequest="200"
+          ItemTapped="OnStudentTapped">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <TextCell Text="{Binding .}"/>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
+
+
+            <Button Text="Zapisz listę"
+                    Clicked="onSaveClicked"
+                    BackgroundColor="Green"/>
+            <Button Text="Losuj osobę"
+                    Clicked="OnDrawClicked"
+                    BackgroundColor="Aqua"/>
+
+            <Label x:Name="resultLabel"
+                   FontSize="28"
+                   TextColor="Red"
+                   HorizontalOptions="Center"
+                   FontAttributes="Bold"
+                   Margin="10"/>
+
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
